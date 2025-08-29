@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Escáner de Códigos de Barra</title>
+  <script src="https://unpkg.com/@zxing/library@latest"></script>
+  <style>
+    video { width: 100%; max-width: 400px; border: 1px solid #ccc; }
+    #result { font-size: 1.2em; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h2>📷 Escanea tu código de barras</h2>
+  <video id="video" autoplay></video>
+  <div id="result">Esperando escaneo...</div>
+
+  <script>
+    const codeReader = new ZXing.BrowserBarcodeReader();
+    const videoElement = document.getElementById('video');
+    const resultElement = document.getElementById('result');
+
+    codeReader.decodeFromVideoDevice(null, 'video', (result, err) => {
+      if (result) {
+        resultElement.textContent = `✅ Código detectado: ${result.text}`;
+        // Aquí puedes agregar lógica para buscar el producto en tu inventario
+      }
+    });
+  </script>
+</body>
+</html>
